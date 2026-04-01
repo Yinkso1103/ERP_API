@@ -1,0 +1,7 @@
+# api/.htaccess
+# pour que PHP reçoive le header Authorization: Bearer ...
+# (Apache le supprime par défaut quand PHP tourne en CGI/FastCGI)
+
+RewriteEngine On
+RewriteCond %{HTTP:Authorization} .
+RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
